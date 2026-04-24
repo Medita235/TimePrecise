@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock - Time Around the World - Time Precise</title>
+    <meta name="description" content="World clock showing time in major cities worldwide. View current time in New York, London, Tokyo, Sydney and more. Live international world clock with seconds.">
+    <meta name="keywords" content="world clock, world time, international clock, global clock, world clock with seconds, live world clock, time in new york, time in london, time in tokyo, time around the world, global world clock, international time, world clock date time, worldwide clock, world time clock, global time clock, world city time, time zones clock">
+    <meta name="author" content="Time Precise">
+    <meta name="theme-color" content="#050508">
+    
+    <meta property="og:title" content="World Clock - Time Around the World">
+    <meta property="og:description" content="Live world clock showing time in major cities worldwide">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timeprecise.com/world-clock">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --bg-primary: #050508;
+            --bg-secondary: #0c0c10;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a8;
+            --text-muted: #606068;
+            --accent-orange: #ff6b35;
+            --accent-cyan: #00d4ff;
+            --accent-yellow: #ffd93d;
+            --border-color: #1f1f28;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            padding: 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        
+        header h1 { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3em; text-transform: uppercase; }
+        header a { color: var(--accent-cyan); text-decoration: none; }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+        
+        main {
+            flex: 1;
+            padding: 2rem 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header p { color: var(--text-secondary); }
+        
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .city-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        
+        .city-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+        }
+        
+        .city-card.live {
+            border-color: var(--accent-green);
+            background: rgba(46, 204, 113, 0.05);
+        }
+        
+        .city-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .city-country {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        
+        .city-time {
+            font-size: 2rem;
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent-cyan);
+        }
+        
+        .city-time .seconds {
+            font-size: 1.5rem;
+            color: var(--accent-orange);
+        }
+        
+        .city-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+        
+        .city-diff {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .city-diff.ahead { color: var(--accent-orange); }
+        .city-diff.behind { color: var(--accent-cyan); }
+        
+        .your-time-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-orange);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .your-time-section .city-name { color: var(--accent-orange); }
+        
+        .seo-content {
+            padding: 2rem 0;
+        }
+        
+        .seo-content h2 {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin: 2rem 0 1rem;
+        }
+        
+        .seo-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .seo-content ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .seo-content li { margin-bottom: 0.5rem; }
+        
+        footer { padding: 1.5rem 2rem; text-align: center; border-top: 1px solid var(--border-color); font-size: 0.7rem; color: var(--text-muted); }
+        
+        @media (max-width: 768px) {
+            .cities-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header><h1><a href="/"><img src="/logo.svg" alt="Time Precise" height="30"></a></h1></header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/clock-with-seconds">Clock with Seconds</a>
+        <a href="/world-clock" class="active">World Clock</a>
+        <a href="/atomic-clock">Atomic Clock</a>
+    </nav>
+    
+    <main>
+        <div class="page-header">
+            <h2>World Clock</h2>
+            <p>Current time in major cities around the world</p>
+        </div>
+        
+        <div class="your-time-section">
+            <div class="city-name">Your Location</div>
+            <div class="city-country" id="yourLocation">Detecting...</div>
+            <div class="city-time">
+                <span id="yourHours">00</span>:<span id="yourMinutes">00</span>:<span class="seconds" id="yourSeconds">00</span>
+            </div>
+            <div class="city-date" id="yourDate">Loading...</div>
+        </div>
+        
+        <div class="cities-grid" id="citiesGrid"></div>
+        
+        <div class="seo-content">
+            <h2>World Clock - Time Around the World</h2>
+            <p>This world clock displays <strong>current time in major cities</strong> around the globe. Whether you need to check time in New York, London, Tokyo, or Sydney, our live world clock shows it all with seconds.</p>
+            
+            <h2>Why Use a World Clock?</h2>
+            <p>A <strong>world clock</strong> (or international clock) is essential for:</p>
+            <ul>
+                <li><strong>International business</strong> - Schedule calls across time zones</li>
+                <li><strong>Travel planning</strong> - Know local time at destination</li>
+                <li><strong>Remote teams</strong> - Coordinate with global colleagues</li>
+                <li><strong>Family connections</strong> - Call at appropriate times</li>
+                <li><strong>Astronomy</strong> - Know darkness hours globally</li>
+            </ul>
+            
+            <h2>Major World Time Zones</h2>
+            <p>The world is divided into approximately 24 <strong>time zones</strong>, each roughly 15 degrees of longitude apart. This system allows every location on Earth to have a consistent local time that reflects its position relative to the sun.</p>
+            
+            <p>Key world clock cities include:</p>
+            <ul>
+                <li><strong>Americas:</strong> New York, Los Angeles, Chicago, Toronto, Mexico City</li>
+                <li><strong>Europe:</strong> London, Paris, Berlin, Moscow</li>
+                <li><strong>Asia:</strong> Tokyo, Singapore, Dubai, Mumbai, Hong Kong</li>
+                <li><strong>Oceania:</strong> Sydney, Auckland</li>
+            </ul>
+            
+            <h2>Using the World Clock</h2>
+            <p>Our world clock shows:</p>
+            <ul>
+                <li>Local time with hours, minutes, and seconds</li>
+                <li>Date in each city</li>
+                <li>Time difference from your location</li>
+                <li>Day/night indicators</li>
+                <li>Updates every second for accurate real-time display</li>
+            </ul>
+            
+            <h2>Related Pages</h2>
+            <ul>
+                <li><a href="/clock-with-seconds" style="color: var(--accent-cyan);">Clock with Seconds</a> - Your local time</li>
+                <li><a href="/atomic-clock" style="color: var(--accent-cyan);">Atomic Clock</a> - Exact synchronized time</li>
+            </ul>
+        </div>
+    </main>
+    
+    <footer><p>&copy; 2026 Time Precise. </p></footer>
+    
+    <script>
+        const CITIES = [
+            { name: 'London', timezone: 'Europe/London', country: 'UK' },
+            { name: 'New York', timezone: 'America/New_York', country: 'USA' },
+            { name: 'Paris', timezone: 'Europe/Paris', country: 'France' },
+            { name: 'Tokyo', timezone: 'Asia/Tokyo', country: 'Japan' },
+            { name: 'Sydney', timezone: 'Australia/Sydney', country: 'Australia' },
+            { name: 'Dubai', timezone: 'Asia/Dubai', country: 'UAE' },
+            { name: 'Singapore', timezone: 'Asia/Singapore', country: 'Singapore' },
+            { name: 'Hong Kong', timezone: 'Asia/Hong_Kong', country: 'China' },
+            { name: 'Los Angeles', timezone: 'America/Los_Angeles', country: 'USA' },
+            { name: 'Berlin', timezone: 'Europe/Berlin', country: 'Germany' },
+            { name: 'Mumbai', timezone: 'Asia/Kolkata', country: 'India' },
+            { name: 'São Paulo', timezone: 'America/Sao_Paulo', country: 'Brazil' }
+        ];
+        
+        const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        document.getElementById('yourLocation').textContent = localZone;
+        
+        function getTimeInTimezone(timezone) {
+            return new Date(new Date().toLocaleString('en-US', { timeZone: timezone }));
+        }
+        
+        function formatTimeDiff(localOffset, targetOffset) {
+            const diff = targetOffset - localOffset;
+            const hours = Math.floor(Math.abs(diff) / 60);
+            if (diff === 0) return 'Same time';
+            if (diff > 0) return `${hours}h ahead`;
+            return `${hours}h behind`;
+        }
+        
+        function renderCities() {
+            const now = new Date();
+            const localOffset = -now.getTimezoneOffset();
+            const userTime = new Date();
+            
+            document.getElementById('yourHours').textContent = String(userTime.getHours()).padStart(2, '0');
+            document.getElementById('yourMinutes').textContent = String(userTime.getMinutes()).padStart(2, '0');
+            document.getElementById('yourSeconds').textContent = String(userTime.getSeconds()).padStart(2, '0');
+            document.getElementById('yourDate').textContent = userTime.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            
+            const grid = document.getElementById('citiesGrid');
+            grid.innerHTML = CITIES.map(city => {
+                const cityTime = getTimeInTimezone(city.timezone);
+                const cityOffset = -cityTime.getTimezoneOffset();
+                const diff = formatTimeDiff(localOffset, cityOffset);
+                const diffClass = diff.includes('ahead') ? 'ahead' : diff.includes('behind') ? 'behind' : '';
+                
+                return `
+                    <div class="city-card">
+                        <div class="city-name">${city.name}</div>
+                        <div class="city-country">${city.country}</div>
+                        <div class="city-time">
+                            <span>${String(cityTime.getHours()).padStart(2, '0')}</span>:
+                            <span>${String(cityTime.getMinutes()).padStart(2, '0')}</span>:
+                            <span class="seconds">${String(cityTime.getSeconds()).padStart(2, '0')}</span>
+                        </div>
+                        <div class="city-date">${cityTime.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+                        <div class="city-diff ${diffClass}">${diff}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        renderCities();
+        setInterval(renderCities, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock with Seconds - Exact Time with Seconds Display - Time Precise</title>
+    <meta name="description" content="Live clock with seconds showing exact time right now. Display shows current time including seconds - update every second. Accurate digital clock with seconds for your timezone.">
+    <meta name="keywords" content="time, clock, clock with seconds, exact time with seconds, clock with the seconds, clock seconds, seconds clock, live clock with seconds, current time with seconds, time including seconds, clock live with seconds, clock showing seconds, clock to the second, exact time to second, time with seconds right now, time rn with seconds, exact time including seconds, exact clock with seconds, live clock, digital clock with seconds, seconds clock time, second by second clock, real time clock with seconds, clock right now with seconds, exact time clock with seconds, live time in seconds, time clock for, current clock with seconds, exact time by seconds, time now with seconds, live clock seconds, clock right now, watch clock with seconds, clock with second hand, show me a clock with seconds">
+    <meta name="author" content="Time Precise">
+    <meta name="theme-color" content="#050508">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:title" content="Clock with Seconds - Exact Time with Seconds - Time Precise">
+    <meta property="og:description" content="Live clock with seconds displaying exact time right now, updated every second">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timeprecise.com/clock-with-seconds">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --bg-primary: #050508;
+            --bg-secondary: #0c0c10;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a8;
+            --text-muted: #606068;
+            --accent-orange: #ff6b35;
+            --accent-cyan: #00d4ff;
+            --accent-yellow: #ffd93d;
+            --border-color: #1f1f28;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            padding: 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        
+        header h1 { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3em; text-transform: uppercase; }
+        header a { color: var(--accent-cyan); text-decoration: none; }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+        
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            gap: 2rem;
+        }
+        
+        .clock-display {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0.05em;
+        }
+        
+        .clock-hours, .clock-minutes {
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+        
+        .clock-separator {
+            font-size: clamp(2.5rem, 10vw, 7rem);
+            color: var(--text-muted);
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        .clock-seconds {
+            font-size: clamp(3.5rem, 13vw, 9rem);
+            font-weight: 300;
+            color: var(--accent-orange);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            text-shadow: 0 0 40px var(--glow-orange);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+        
+        :root {
+            --glow-orange: rgba(255, 107, 53, 0.3);
+        }
+        
+        .clock-seconds {
+            text-shadow: 0 0 40px var(--glow-orange);
+        }
+        
+        .time-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        
+        .date-display {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+        
+        .timezone-info {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-muted); font-size: 0.85rem; }
+        .info-value { color: var(--text-primary); font-size: 0.9rem; }
+        
+        .info-value.dst-active { color: #2ecc71; }
+        
+        .seo-content {
+            max-width: 750px;
+            padding: 2rem 1.5rem;
+        }
+        
+        .seo-content h2 {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin: 2rem 0 1rem;
+        }
+        
+        .seo-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .seo-content ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .seo-content li { margin-bottom: 0.5rem; }
+        
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            color: #2ecc71;
+            margin-bottom: 1rem;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50%;
+            animation: livePulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        
+        footer { padding: 1.5rem 2rem; text-align: center; border-top: 1px solid var(--border-color); font-size: 0.7rem; color: var(--text-muted); }
+        
+        @media (max-width: 768px) {
+            main { padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header><h1><a href="/"><img src="/logo.svg" alt="Time Precise" height="30"></a></h1></header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/clock-with-seconds" class="active">Clock with Seconds</a>
+        <a href="/world-clock">World Clock</a>
+        <a href="/atomic-clock">Atomic Clock</a>
+    </nav>
+    
+    <main>
+        <div class="live-badge">
+            <span class="live-dot"></span>
+            LIVE - Updates Every Second
+        </div>
+        
+        <p class="time-label">Your Local Time</p>
+        
+        <div class="clock-display" aria-live="polite">
+            <span class="clock-hours" id="clockHours">00</span>
+            <span class="clock-separator">:</span>
+            <span class="clock-minutes" id="clockMinutes">00</span>
+            <span class="clock-separator">:</span>
+            <span class="clock-seconds" id="clockSeconds">00</span>
+        </div>
+        
+        <p class="date-display" id="dateDisplay">Loading...</p>
+        
+        <div class="timezone-info">
+            <div class="info-row">
+                <span class="info-label">Time Zone</span>
+                <span class="info-value" id="timezoneName">Detecting...</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">UTC Offset</span>
+                <span class="info-value" id="utcOffset">--</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">DST</span>
+                <span class="info-value" id="dstStatus">--</span>
+            </div>
+        </div>
+    </main>
+    
+    <div class="seo-content">
+        <h2>Clock with Seconds - Live Time Display</h2>
+        <p>This page displays a <strong>clock with seconds</strong> that shows exact time right now. The clock updates every second, providing a live clock with seconds display for your local timezone. Whether you need a clock showing seconds for timing events, or want to see the exact time with seconds, this digital clock provides accurate to the second time.</p>
+        
+        <p>Our clock with seconds display shows:</p>
+        <ul>
+            <li>Hours in 24-hour format</li>
+            <li>Minutes</li>
+            <li><strong>Seconds (highlighted in orange)</strong></li>
+            <li>Current date</li>
+            <li>Your timezone information</li>
+        </ul>
+        
+        <h2>Why Use a Clock with Seconds?</h2>
+        <p>A clock with seconds is essential for:</p>
+        <ul>
+            <li><strong>Timing events</strong> - Precise to the second for races, cooking, presentations</li>
+            <li><strong>Synchronization</strong> - Match your time with atomic clocks</li>
+            <li><strong>Testing reflexes</strong> - Measure response times accurately</li>
+            <li><strong>Technical work</strong> - Network timestamps, programming</li>
+            <li><strong>Astronomy</strong> - Observing celestial events</li>
+        </ul>
+        
+        <h2>How Our Digital Clock with Seconds Works</h2>
+        <p>The clock shows time with seconds by updating every second. The seconds are displayed prominently in a different color (orange) to make them easy to read. This is similar to second clocks used in sports broadcasts, laboratories, and technical applications.</p>
+        
+        <p>The clock displays current time including seconds, so you can see exactly what time it is down to the second. This is perfect for anyone asking "what time is it now with seconds" or needing a live clock showing seconds.</p>
+        
+        <h2>Features of This Clock with Seconds</h2>
+        <ul>
+            <li>Updates every second (not every minute)</li>
+            <li>Shows exact time with seconds</li>
+            <li>Digital clock format for easy reading</li>
+            <li>Your local timezone automatically detected</li>
+            <li>DST awareness</li>
+            <li>Works on desktop and mobile</li>
+        </ul>
+        
+        <h2>Related Clocks</h2>
+        <p>Looking for more time displays? Try our:</p>
+        <ul>
+            <li><a href="/world-clock" style="color: var(--accent-cyan);">World Clock</a> - Time in multiple cities</li>
+            <li><a href="/atomic-clock" style="color: var(--accent-cyan);">Atomic Clock</a> - Synchronized to atomic time</li>
+        </ul>
+    </div>
+    
+    <footer><p>&copy; 2026 Time Precise. </p></footer>
+    
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clockHours').textContent = String(now.getHours()).padStart(2, '0');
+            document.getElementById('clockMinutes').textContent = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clockSeconds').textContent = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        
+        function updateTimezoneInfo() {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            document.getElementById('timezoneName').textContent = tz;
+            const now = new Date();
+            const offset = -now.getTimezoneOffset();
+            const hours = Math.floor(Math.abs(offset) / 60);
+            const mins = Math.abs(offset) % 60;
+            document.getElementById('utcOffset').textContent = `UTC ${offset >= 0 ? '+' : '-'}${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+            
+            const jan = new Date(now.getFullYear(), 0, 1);
+            const jul = new Date(now.getFullYear(), 6, 1);
+            const janOffset = -jan.getTimezoneOffset();
+            const julOffset = -jul.getTimezoneOffset();
+            const standardOffset = Math.min(janOffset, julOffset);
+            
+            if (offset < standardOffset) {
+                document.getElementById('dstStatus').textContent = 'Active';
+                document.getElementById('dstStatus').className = 'info-value dst-active';
+            } else {
+                document.getElementById('dstStatus').textContent = 'Inactive';
+            }
+        }
+        
+        updateClock();
+        updateTimezoneInfo();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

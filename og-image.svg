@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0c0c10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="315" r="400" fill="url(#glow)"/>
+  
+  <!-- Clock Face -->
+  <circle cx="520" cy="315" r="180" fill="none" stroke="#1f1f28" stroke-width="8"/>
+  <circle cx="520" cy="315" r="170" fill="none" stroke="#00d4ff" stroke-width="3"/>
+  
+  <!-- Hour Hand -->
+  <line x1="520" y1="315" x2="520" y2="230" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+    <animate attributeName="y2" values="230;230;230" dur="60s" repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Minute Hand -->
+  <line x1="520" y1="315" x2="620" y2="315" stroke="#00d4ff" stroke-width="4" stroke-linecap="round">
+    <animate attributeName="x2" values="620;620;620" dur="10s" repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Second Hand -->
+  <line x1="520" y1="335" x2="520" y2="370" stroke="#ff6b35" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="y2" values="370;350;370" dur="2s" repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Center Dot -->
+  <circle cx="520" cy="315" r="6" fill="#00d4ff"/>
+  
+  <!-- Hour Markers -->
+  <g stroke="#606068" stroke-width="2">
+    <line x1="520" y1="145" x2="520" y2="155"/>
+    <line x1="520" y1="475" x2="520" y2="485"/>
+    <line x1="345" y1="315" x2="355" y2="315"/>
+    <line x1="685" y1="315" x2="695" y2="315"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="750" y="240" font-family="monospace" font-size="72" font-weight="300" fill="#00d4ff">TIME</text>
+  <text x="750" y="310" font-family="monospace" font-size="72" font-weight="300" fill="#00d4ff">PRECISE</text>
+  <text x="750" y="380" font-family="monospace" font-size="28" fill="#a0a0a8">Exact Time Worldwide</text>
+  <text x="750" y="420" font-family="monospace" font-size="28" fill="#606068">Live Clock &amp; Time Zones</text>
+  
+  <!-- Decorative Line -->
+  <line x1="750" y1="450" x2="950" y2="450" stroke="#ff6b35" stroke-width="2"/>
+  
+  <!-- URL -->
+  <text x="750" y="540" font-family="monospace" font-size="24" fill="#606068">timeprecise.com</text>
+</svg>

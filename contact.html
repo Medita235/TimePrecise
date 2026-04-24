@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Time Precise</title>
+    <meta name="description" content="Contact Time Precise - Send us a message, report issues, or suggest features.">
+    <meta name="keywords" content="contact, contact us, feedback, support, suggest feature, report bug, contact Time Precise">
+    <meta name="theme-color" content="#050508">
+    
+    <meta property="og:title" content="Contact Us - Time Precise">
+    <meta property="og:description" content="Get in touch with Time Precise">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timeprecise.com/contact">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --bg-primary: #050508;
+            --bg-secondary: #0c0c10;
+            --bg-tertiary: #141418;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a8;
+            --text-muted: #606068;
+            --accent-orange: #ff6b35;
+            --accent-cyan: #00d4ff;
+            --accent-green: #2ecc71;
+            --accent-red: #e74c3c;
+            --border-color: #1f1f28;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.7;
+        }
+        
+        header {
+            padding: 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        
+        header h1 { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3em; text-transform: uppercase; }
+        header a { color: var(--accent-cyan); text-decoration: none; }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+        
+        main {
+            flex: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            width: 100%;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 600px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        
+        .contact-method {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .contact-method h3 {
+            font-size: 1rem;
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .contact-method p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .contact-method a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+        
+        .contact-method a:hover {
+            text-decoration: underline;
+        }
+        
+        form {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        
+        button[type="submit"]:hover {
+            opacity: 0.9;
+        }
+        
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+        
+        .success-message {
+            display: none;
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--accent-green);
+            margin-top: 1rem;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .error-message {
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+        
+        .required {
+            color: var(--accent-red);
+        }
+        
+        footer { padding: 1.5rem 2rem; text-align: center; border-top: 1px solid var(--border-color); font-size: 0.7rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header><h1><a href="/"><img src="/logo.svg" alt="Time Precise" height="30"></a></h1></header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact" class="active">Contact</a>
+    </nav>
+    
+    <main>
+        <h2>Contact Us</h2>
+        <p class="subtitle">Have a question, suggestion, or found an issue? We'd love to hear from you.</p>
+        
+        <div class="contact-grid">
+            <div class="contact-method">
+                <h3>Email</h3>
+                <p>For general inquiries</p>
+                <p><a href="mailto:hello@timeprecise.com">hello@timeprecise.com</a></p>
+            </div>
+            <div class="contact-method">
+                <h3>GitHub</h3>
+                <p>Report issues or contribute</p>
+                <p><a href="https://github.com/precise-clock" target="_blank" rel="noopener">github.com/precise-clock</a></p>
+            </div>
+        </div>
+        
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="Your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject <span class="required">*</span></label>
+                <select id="subject" name="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="feedback">General Feedback</option>
+                    <option value="bug">Report a Bug</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="question">Question</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea id="message" name="message" required placeholder="Tell us what's on your mind..."></textarea>
+            </div>
+            
+            <button type="submit">Send Message</button>
+            
+            <div class="success-message" id="successMessage">
+                Thank you for your message! We'll get back to you soon.
+            </div>
+        </form>
+    </main>
+    
+    <footer><p>&copy; 2026 Time Precise. </p></footer>
+    
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            const success = document.getElementById('successMessage');
+            success.classList.add('show');
+            
+            document.getElementById('contactForm').reset();
+            
+            setTimeout(() => {
+                success.classList.remove('show');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

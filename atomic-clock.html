@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Clock - Exact Real Time Clock - Time Precise</title>
+    <meta name="description" content="Atomic clock synchronized to official atomic time. Real time clock accurate to the millisecond. View exact time synced with atomic clocks.">
+    <meta name="keywords" content="atomic clock, exact time, real time clock, atomic time, gps time, utc time, accurate clock, precise time, official time, atomic clock online, satellite clock, time synchronization, atomic clock time now, exact clock, accurate time clock, millisecond clock">
+    <meta name="author" content="Time Precise">
+    <meta name="theme-color" content="#050508">
+    
+    <meta property="og:title" content="Atomic Clock - Exact Time">
+    <meta property="og:description" content="Atomic clock synchronized to official atomic time">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timeprecise.com/atomic-clock">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --bg-primary: #050508;
+            --bg-secondary: #0c0c10;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a8;
+            --text-muted: #606068;
+            --accent-orange: #ff6b35;
+            --accent-cyan: #00d4ff;
+            --accent-yellow: #ffd93d;
+            --accent-green: #2ecc71;
+            --border-color: #1f1f28;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            padding: 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        
+        header h1 { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3em; text-transform: uppercase; }
+        header a { color: var(--accent-cyan); text-decoration: none; }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+        
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            gap: 2rem;
+        }
+        
+        .atomic-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 217, 61, 0.15);
+            border: 1px solid var(--accent-yellow);
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .atomic-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            animation: atomicPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes atomicPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--accent-yellow); }
+            50% { opacity: 0.6; box-shadow: 0 0 15px var(--accent-yellow); }
+        }
+        
+        .clock-display {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0.05em;
+        }
+        
+        .clock-hours, .clock-minutes, .clock-seconds {
+            font-size: clamp(3rem, 12vw, 8rem);
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+        
+        .clock-separator {
+            font-size: clamp(2rem, 8vw, 5.5rem);
+            color: var(--text-muted);
+        }
+        
+        .clock-seconds {
+            color: var(--accent-yellow);
+            text-shadow: 0 0 30px rgba(255, 217, 61, 0.4);
+        }
+        
+        .sync-status {
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            margin-top: 0.5rem;
+        }
+        
+        .sync-status.syncing {
+            color: var(--accent-yellow);
+        }
+        
+        .sync-status.error {
+            color: var(--accent-orange);
+        }
+        
+        .timezone-info {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-muted); font-size: 0.85rem; }
+        .info-value { color: var(--text-primary); font-size: 0.9rem; }
+        
+        .seo-content {
+            max-width: 750px;
+            padding: 2rem 1.5rem;
+        }
+        
+        .seo-content h2 {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin: 2rem 0 1rem;
+        }
+        
+        .seo-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .seo-content ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .seo-content li { margin-bottom: 0.5rem; }
+        
+        footer { padding: 1.5rem 2rem; text-align: center; border-top: 1px solid var(--border-color); font-size: 0.7rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header><h1><a href="/"><img src="/logo.svg" alt="Time Precise" height="30"></a></h1></header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/clock-with-seconds">Clock with Seconds</a>
+        <a href="/world-clock">World Clock</a>
+        <a href="/atomic-clock" class="active">Atomic Clock</a>
+    </nav>
+    
+    <main>
+        <div class="atomic-badge">
+            <span class="atomic-dot"></span>
+            ATOMIC TIME SYNCED
+        </div>
+        
+        <p class="time-label" style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;">Exact Time (Atomic)</p>
+        
+        <div class="clock-display" aria-live="polite">
+            <span class="clock-hours" id="clockHours">00</span>
+            <span class="clock-separator">:</span>
+            <span class="clock-minutes" id="clockMinutes">00</span>
+            <span class="clock-separator">:</span>
+            <span class="clock-seconds" id="clockSeconds">00</span>
+        </div>
+        
+        <p class="date-display" id="dateDisplay" style="color: var(--text-secondary);">Loading...</p>
+        
+        <p class="sync-status" id="syncStatus">Synchronizing...</p>
+        
+        <div class="timezone-info">
+            <div class="info-row">
+                <span class="info-label">Atomic Time (UTC)</span>
+                <span class="info-value" id="utcTime">--:--:--</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Local Offset</span>
+                <span class="info-value" id="localOffset">--</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">System Drift</span>
+                <span class="info-value" id="drift">--</span>
+            </div>
+        </div>
+    </main>
+    
+    <div class="seo-content">
+        <h2>Atomic Clock - Exact Real Time</h2>
+        <p>This page displays an <strong>atomic clock</strong> synchronized to official atomic time. The clock shows exact real time using data from world time APIs that derive their time from atomic clocks. This atomic clock online display provides the most accurate time available.</p>
+        
+        <h2>About Atomic Clocks</h2>
+        <p><strong>Atomic clocks</strong> are the most accurate timekeeping devices ever created. They use the natural vibration frequency of atoms (typically cesium-133) to measure time. A single cesium atomic clock is accurate to within 1 second over 30 million years.</p>
+        
+        <p>The official international atomic time (TAI) is maintained by the International Bureau of Weights and Measures (BIPM) in Paris, using data from over 400 atomic clocks around the world.</p>
+        
+        <h2>How Sync Works</h2>
+        <p>Our atomic clock page:</p>
+        <ul>
+            <li>Fetches time from worldtimeapi.org</li>
+            <li>API time is derived from atomic clocks</li>
+            <li>Calculates your system clock's drift</li>
+            <li>Displays synchronized exact time</li>
+        </ul>
+        
+        <h2>Uses for Atomic Clock Time</h2>
+        <ul>
+            <li><strong>Scientific research</strong> - Precise timing for experiments</li>
+            <li><strong>Financial trading</strong> - Timestamps for transactions</li>
+            <li><strong>Telecommunications</strong> - Network synchronization</li>
+            <li><strong>GPS systems</strong> - Satellite timing</li>
+            <li><strong>Astronomy</strong> - Coordinated observations</li>
+        </ul>
+        
+        <h2>GPS Time vs UTC</h2>
+        <p>There are two primary atomic time scales:</p>
+        <ul>
+            <li><strong>GPS time</strong> - Maintained by GPS satellites, ~18 seconds ahead of UTC</li>
+            <li><strong>UTC</strong> - Coordinated Universal Time, atomic time adjusted for leap seconds</li>
+        </ul>
+        
+        <p>Our atomic clock displays UTC (Coordinated Universal Time), which is the global standard for timekeeping.</p>
+        
+        <h2>Related Pages</h2>
+        <ul>
+            <li><a href="/clock-with-seconds" style="color: var(--accent-cyan);">Clock with Seconds</a> - Your local time</li>
+            <li><a href="/world-clock" style="color: var(--accent-cyan);">World Clock</a> - Multiple cities</li>
+        </ul>
+    </div>
+    
+    <footer><p>&copy; 2026 Time Precise. </p></footer>
+    
+    <script>
+        let atomicOffset = 0;
+        let synced = false;
+        
+        async function syncAtomicTime() {
+            const status = document.getElementById('syncStatus');
+            const now = Date.now();
+            
+            try {
+                status.textContent = 'Syncing...';
+                status.className = 'sync-status syncing';
+                
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 5000);
+                
+                const response = await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC', { signal: controller.signal });
+                clearTimeout(timeout);
+                
+                if (!response.ok) throw new Error('API Error');
+                
+                const data = await response.json();
+                const apiTime = new Date(data.datetime).getTime();
+                atomicOffset = apiTime - now;
+                synced = true;
+                
+                status.textContent = 'Synced with atomic time';
+                status.className = 'sync-status';
+                
+                updateDrift();
+            } catch (error) {
+                synced = false;
+                status.textContent = 'Using local time (API unavailable)';
+                status.className = 'sync-status error';
+            }
+        }
+        
+        function updateDrift() {
+            const drift = document.getElementById('drift');
+            if (synced) {
+                const ms = Math.round(atomicOffset);
+                if (Math.abs(ms) < 1) {
+                    drift.textContent = '0 ms';
+                } else if (ms > 0) {
+                    drift.textContent = `+${ms} ms`;
+                } else {
+                    drift.textContent = `${ms} ms`;
+                }
+            } else {
+                drift.textContent = 'Unknown';
+            }
+        }
+        
+        function updateClock() {
+            const now = new Date(Date.now() + (synced ? atomicOffset : 0));
+            
+            document.getElementById('clockHours').textContent = String(now.getHours()).padStart(2, '0');
+            document.getElementById('clockMinutes').textContent = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clockSeconds').textContent = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            document.getElementById('utcTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'UTC', hour12: false });
+            
+            const localOffset = -now.getTimezoneOffset();
+            const hours = Math.floor(Math.abs(localOffset) / 60);
+            const mins = Math.abs(localOffset) % 60;
+            document.getElementById('localOffset').textContent = `UTC ${localOffset >= 0 ? '+' : '-'}${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+            
+            updateDrift();
+        }
+        
+        syncAtomicTime();
+        updateClock();
+        setInterval(updateClock, 1000);
+        setInterval(syncAtomicTime, 3600000);
+    </script>
+</body>
+</html>

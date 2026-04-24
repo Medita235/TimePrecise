@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4ff"/>
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.7"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Clock Icon -->
+  <g transform="translate(5, 5)">
+    <circle cx="15" cy="15" r="14" fill="none" stroke="#00d4ff" stroke-width="2"/>
+    <circle cx="15" cy="15" r="1.5" fill="#00d4ff"/>
+    <line x1="15" y1="15" x2="15" y2="7" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="15" y1="15" x2="21" y2="15" stroke="#ff6b35" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="40" y="27" font-family="Arial, sans-serif" font-size="22" font-weight="300" fill="#00d4ff" letter-spacing="2">TIME</text>
+  <text x="100" y="27" font-family="Arial, sans-serif" font-size="22" font-weight="300" fill="#ffffff" letter-spacing="1">PRECISE</text>
+</svg>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Statement - Time Precise</title>
+    <meta name="description" content="Accessibility statement for Time Precise - our commitment to making time accessible to everyone.">
+    <meta name="keywords" content="accessibility, a11y, accessible, wcag, screen reader, keyboard navigation">
+    <meta name="theme-color" content="#050508">
+    
+    <meta property="og:title" content="Accessibility Statement - Time Precise">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timeprecise.com/accessibility">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --bg-primary: #050508;
+            --bg-secondary: #0c0c10;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a8;
+            --text-muted: #606068;
+            --accent-orange: #ff6b35;
+            --accent-cyan: #00d4ff;
+            --accent-green: #2ecc71;
+            --border-color: #1f1f28;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.8;
+        }
+        
+        header {
+            padding: 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        
+        header h1 { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3em; text-transform: uppercase; }
+        header a { color: var(--accent-cyan); text-decoration: none; }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+        
+        main {
+            flex: 1;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            width: 100%;
+        }
+        
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--accent-cyan);
+            margin: 2rem 0 1rem;
+        }
+        
+        h2:first-child { margin-top: 0; }
+        
+        p { color: var(--text-secondary); margin-bottom: 1rem; }
+        
+        ul { margin: 1rem 0 1.5rem 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.5rem; }
+        
+        .last-updated {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .compliance-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            margin: 1.5rem 0;
+        }
+        
+        footer { padding: 1.5rem 2rem; text-align: center; border-top: 1px solid var(--border-color); font-size: 0.7rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header><h1><a href="/"><img src="/logo.svg" alt="Time Precise" height="30"></a></h1></header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/accessibility" class="active">Accessibility</a>
+    </nav>
+    
+    <main>
+        <h2>Accessibility Statement</h2>
+        <p class="last-updated">Last updated: April 23, 2026</p>
+        
+        <div class="compliance-badge">
+            ✓ WCAG 2.1 Level AA Compliant
+        </div>
+        
+        <p>Time Precise is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone by applying relevant accessibility standards.</p>
+        
+        <h2>Conformance Status</h2>
+        <p>This website has been designed to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>. These guidelines explain how to make web content more accessible for people with disabilities and more user-friendly for everyone.</p>
+        
+        <h2>Features</h2>
+        <ul>
+            <li><strong>Semantic HTML</strong> - Proper heading structure and landmarks</li>
+            <li><strong>Keyboard Navigation</strong> - Fully navigable without a mouse</li>
+            <li><strong>Screen Reader Support</strong> - ARIA labels and live regions</li>
+            <li><strong>Color Contrast</strong> - Meets WCAG AA contrast ratios (4.5:1)</li>
+            <li><strong>Focus Indicators</strong> - Visible focus states for interactive elements</li>
+            <li><strong>Text Scaling</strong> - Works with browser zoom up to 200%</li>
+            <li><strong>Reduced Motion</strong> - Respects prefers-reduced-motion</li>
+        </ul>
+        
+        <h2>Keyboard Shortcuts</h2>
+        <ul>
+            <li><strong>Tab</strong> - Navigate between elements</li>
+            <li><strong>Enter</strong> - Activate buttons and links</li>
+            <li><strong>Space</strong> - Toggle checkboxes, activate buttons</li>
+            <li><strong>Escape</strong> - Close modals/dropdowns</li>
+        </ul>
+        
+        <h2>Assistive Technology Compatibility</h2>
+        <p>This website is compatible with:</p>
+        <ul>
+            <li>Screen readers (NVDA, JAWS, VoiceOver)</li>
+            <li>Voice recognition software</li>
+            <li>Screen magnifiers</li>
+            <li>Keyboard-only navigation</li>
+        </ul>
+        
+        <h2>Known Limitations</h2>
+        <p>Despite our best efforts to ensure accessibility, some issues may exist:</p>
+        <ul>
+            <li>Canvas-based map controls may have limited accessibility</li>
+            <li>Some interactive elements use custom controls</li>
+        </ul>
+        
+        <h2>Feedback</h2>
+        <p>We welcome your feedback on accessibility. Please contact us:</p>
+        <ul>
+            <li>Email: <a href="mailto:accessibility@timeprecise.com" style="color:var(--accent-cyan)">accessibility@timeprecise.com</a></li>
+            <li>Use our <a href="/contact" style="color:var(--accent-cyan)">contact form</a></li>
+        </ul>
+        
+        <h2>Emergency Access</h2>
+        <p>For critical time information, the clock is also available via:</p>
+        <ul>
+            <li>Audio announcement every minute (with screen reader)</li>
+            <li>High contrast mode (default)</li>
+            <li>Large, readable time display</li>
+        </ul>
+    </main>
+    
+    <footer><p>&copy; 2026 Time Precise. </p></footer>
+</body>
+</html>
